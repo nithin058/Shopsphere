@@ -1,0 +1,39 @@
+# Development profile configuration (active by default in local development)
+# Uses local MySQL80 shopsphere_db and enables detailed dev diagnostics & optional seeding.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/shopsphere_db}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 15000
+      validation-timeout: 5000
+      keepalive-time: 300000
+      idle-timeout: 600000
+      max-lifetime: 1200000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      access: unrestricted
+      show-details: always
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+shopsphere:
+  seed:
+    enabled: ${SEED_ENABLED:true}
+  jwt:
+    # Dev allows an ephemeral CSPRNG key when JWT_SECRET is not exported; set JWT_SECRET to persist tokens across restarts.
+    allow-ephemeral-secret: true

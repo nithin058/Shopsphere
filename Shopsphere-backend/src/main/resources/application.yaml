@@ -1,0 +1,125 @@
+# Shared ShopSphere configuration across all profiles (no secrets here)
+spring:
+  application:
+    name: ShopSphere
+
+  profiles:
+    default: dev
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    out-of-order: true
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+  task:
+    scheduling:
+      pool:
+        size: 2
+      thread-name-prefix: shopsphere-sched-
+
+server:
+  port: ${SERVER_PORT:8080}
+
+# Springdoc OpenAPI / Swagger UI (overridden in prod)
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    display-request-duration: true
+
+# Actuator base configuration (safe defaults; extended in dev, restricted in prod)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+    prometheus:
+      access: unrestricted
+  info:
+    env:
+      enabled: false
+    java:
+      enabled: true
+    build:
+      enabled: true
+    os:
+      enabled: false
+
+info:
+  app:
+    name: ShopSphere E-Commerce API
+    description: Multi-vendor e-commerce backend (Spring Boot + MySQL + Cloudinary)
+    version: 0.0.1-SNAPSHOT
+
+# External integration placeholders (always override via environment variables)
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:placeholder-cloud}
+  api-key: ${CLOUDINARY_API_KEY:placeholder-key}
+  api-secret: ${CLOUDINARY_API_SECRET:placeholder-secret}
+
+shopsphere:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+  jwt:
+    # Supply a Base64-encoded 256-bit+ key via JWT_SECRET env var (required in prod).
+    secret: ${JWT_SECRET:}
+    allow-ephemeral-secret: false
+    issuer: ${JWT_ISSUER:shopsphere-api}
+    access-token-ttl: ${JWT_ACCESS_TTL:15m}
+    refresh-token-ttl: ${JWT_REFRESH_TTL:7d}
+  password-reset:
+    otp-ttl: ${PASSWORD_RESET_OTP_TTL:10m}
+    reset-token-ttl: ${PASSWORD_RESET_TOKEN_TTL:10m}
+    resend-cooldown: ${PASSWORD_RESET_COOLDOWN:60s}
+    max-attempts: ${PASSWORD_RESET_MAX_ATTEMPTS:5}
+    max-requests-per-hour: ${PASSWORD_RESET_MAX_PER_HOUR:5}
+  oauth2:
+    redirect-uri: ${OAUTH2_REDIRECT_URI:http://localhost:4200/auth/callback}
+    google:
+      enabled: ${GOOGLE_OAUTH2_ENABLED:false}
+  logging:
+    dir: ${LOG_DIR:logs}
+    max-history-days: ${LOG_MAX_HISTORY_DAYS:30}
+    max-file-size: ${LOG_MAX_FILE_SIZE:10MB}
+    total-size-cap: ${LOG_TOTAL_SIZE_CAP:500MB}
+  ai:
+    enabled: ${AI_CHATBOT_ENABLED:true}
+    gemini-api-key: ${GEMINI_API_KEY:}
+    gemini-model: ${GEMINI_MODEL:gemini-2.0-flash}
+    timeout-ms: ${AI_TIMEOUT_MS:10000}
+  cache:
+    enabled: ${CACHE_ENABLED:true}
+  outbox:
+    enabled: ${OUTBOX_PUBLISHER_ENABLED:true}
+    poll-interval-ms: ${OUTBOX_POLL_INTERVAL_MS:5000}
+    batch-size: ${OUTBOX_BATCH_SIZE:20}
+    max-retries: ${OUTBOX_MAX_RETRIES:5}
+  mail:
+    enabled: ${SMTP_ENABLED:false}
+    from: ${SMTP_FROM:no-reply@shopsphere.demo}
+    test-recipient: ${SMTP_TEST_RECIPIENT:}
+  mongodb:
+    enabled: ${MONGODB_ENABLED:false}
+  kafka:
+    enabled: ${KAFKA_ENABLED:false}

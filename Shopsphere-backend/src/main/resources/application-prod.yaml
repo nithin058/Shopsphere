@@ -1,0 +1,51 @@
+# Production profile — ALL credentials MUST be supplied via environment variables.
+# No default password fallbacks, no sample seeding, restricted Actuator output.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:15}
+      minimum-idle: ${DB_POOL_MIN_IDLE:5}
+      connection-timeout: 20000
+      validation-timeout: 5000
+      keepalive-time: 300000
+      idle-timeout: 300000
+      max-lifetime: 1200000
+
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    enabled: ${SWAGGER_UI_ENABLED:false}
+  api-docs:
+    enabled: ${API_DOCS_ENABLED:false}
+
+shopsphere:
+  seed:
+    enabled: false
+  jwt:
+    # Production MUST supply JWT_SECRET via environment variable (fails fast at startup if missing or < 256 bits).
+    secret: ${JWT_SECRET}
+    allow-ephemeral-secret: false
+  logging:
+    max-history-days: ${LOG_MAX_HISTORY_DAYS:30}
+    max-file-size: ${LOG_MAX_FILE_SIZE:20MB}
+    total-size-cap: ${LOG_TOTAL_SIZE_CAP:1GB}

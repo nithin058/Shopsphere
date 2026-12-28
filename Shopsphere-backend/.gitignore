@@ -1,0 +1,53 @@
+# Maven / build output
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Maven wrapper local cache (keep mvnw, mvnw.cmd, and .mvn/wrapper/)
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Logs
+logs/
+*.log
+*.log.gz
+
+# Environment & local configuration overrides
+.env
+.env.*
+application-local.properties
+application-local.yml
+application-local.yaml
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse / STS
+.classpath
+.project
+.settings/
+bin/
+.apt_generated/
+.springBeans
+.sts4-cache/
+
+# VS Code (keep shared workspace configs if added later)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# OS / temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.swp
+*~

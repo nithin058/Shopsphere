@@ -1,0 +1,64 @@
+# Eclipse workspace & temp files
+.metadata/
+RemoteSystemsTempFiles/
+
+# Logs
+logs/
+*.log
+*.log.gz
+
+# Maven / Java build output
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+**/.mvn/timing.properties
+**/.mvn/wrapper/maven-wrapper.jar
+
+# Node / Angular dependencies & build output
+**/node_modules/
+**/dist/
+**/out-tsc/
+**/.angular/
+**/bazel-out/
+**/coverage/
+**/tmp/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment & local secrets (never commit!)
+.env
+.env.*
+**/application-local.properties
+**/application-local.yml
+**/application-local.yaml
+
+# IDEs / editors
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.classpath
+.project
+.settings/
+bin/
+.apt_generated/
+.springBeans
+.sts4-cache/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/
+
+# OS / temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.swp
+*~
